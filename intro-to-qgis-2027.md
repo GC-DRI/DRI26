@@ -36,7 +36,7 @@ No GIS experience is required. You’ll follow the lesson in your browser and do
 
 ### Prepare your files
 
-1. Download the [points and lines ZIP](/uploads/intro-to-qgis-2027/points-and-lines.zip) and the [MapPLUTO workshop ZIP](/uploads/intro-to-qgis-2027/mappluto-midtown.zip).
+1. Download the [points and lines ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/points-and-lines.zip) and the [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip).
 2. Extract both ZIPs into a single project folder. Keep each shapefile’s companion files in the same folder with the same base name. In QGIS, you’ll open the `.shp` file.
 3. Open QGIS and save a new project in that folder as `intro-qgis.qgz` using **Project → Save As**.
 
@@ -57,12 +57,12 @@ The original [Central Park Squirrel Census](https://data.cityofnewyork.us/Enviro
 
 Which two statements describe the layers you just loaded? Select all that apply.
 
-<Quiz>
+:::quiz
 - A squirrel point represents a recorded sighting.*
 - A bike-route line shows the path of a route segment.*
 - The stroke width you choose changes the physical width of the bike lane.
 - A shapefile always stores polygons.
-</Quiz>
+:::
 
 # Find and open MapPLUTO
 
@@ -72,13 +72,13 @@ Which two statements describe the layers you just loaded? Select all that apply.
 2. Find the download options. For the official spatial releases and release notes, open [NYC Planning’s PLUTO and MapPLUTO downloads](https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change). Under **MapPLUTO**, find the **Shoreline Clipped** download for the latest release. For a citywide project you can download that archive, extract the file geodatabase, then drag the `.gdb` folder into QGIS or expand it in the Browser panel. For the live exercise, go straight to the much smaller workshop file below.
 3. Open the [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf). Search within it for `LandUse`. This field describes a tax lot’s primary land-use category. Keep the dictionary open.
 
-<Info>
+:::info
 PLUTO is also published as a CSV attribute table. The spatial MapPLUTO release supplies parcel geometry for drawing tax-lot polygons. The workshop ZIP contains a small teaching subset with those geometries and selected attributes.
-</Info>
+:::
 
 ### Open the workshop subset
 
-1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted [MapPLUTO workshop ZIP](/uploads/intro-to-qgis-2027/mappluto-midtown.zip) into QGIS.
+1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip) into QGIS.
 2. Right-click the new layer and choose **Zoom to Layer**. Zoom in toward the blocks southwest of Central Park, leaving a portion of the park in view.
 3. Right-click the layer and choose **Open Attribute Table**. Find `LandUse`. Look at one row, locate its `LandUse` value in the dictionary, and say what it means. The row also has a tax-lot identifier (`BBL`).
 4. Close the table and save your QGIS project.
@@ -87,9 +87,9 @@ PLUTO is also published as a CSV attribute table. The spatial MapPLUTO release s
 
 Which geometry lets you color the entire area of a tax lot?
 
-<Secret>
+:::secret
 A polygon. Its boundary encloses an area, so QGIS can fill it with color. A point represents a location and a line follows a path.
-</Secret>
+:::
 
 # Color tax lots by land use
 
@@ -121,11 +121,11 @@ The numbers in `LandUse` identify categories. For example, `09` identifies open 
 
 Which renderer should you use to give each land-use category a different color?
 
-<Quiz>
+:::quiz
 - Categorized, because each code names a category.*
 - Graduated, because the codes are measurements from low to high.
 - Single Symbol, because every tax lot has the same land use.
-</Quiz>
+:::
 
 # Make a layout and export
 
@@ -144,8 +144,8 @@ Which renderer should you use to give each land-use category a different color?
 
 Compare two blocks. Which primary land uses stand out? What might a lot’s primary code leave out?
 
-<Secret>
+:::secret
 Your answer depends on the blocks you choose. You might see more commercial lots on one street and more apartment buildings on a nearby side street. A primary land-use code summarizes a tax lot, so it can leave out activities on individual floors or in individual buildings. Use the legend and identify a few lots to support your interpretation.
-</Secret>
+:::
 
 If your map exports early, try adjusting the legend order or comparing two blocks at the same scale. Save the QGIS project so you can return to your layout later.
