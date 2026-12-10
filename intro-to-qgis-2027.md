@@ -1,14 +1,12 @@
 ---
 title: 'Intro to QGIS 2027'
 cover title: 'Intro to QGIS 2027'
-description: 'Explore points, lines, and polygons in QGIS, then create a land-use map of part of Manhattan using NYC Open Data. You will finish with a PDF map you can share.'
+description: 'Learn QGIS with three vector shapefiles. Map squirrel sightings as points, bike routes as lines, and MapPLUTO tax lots as polygons. Combine them in a map of southwest Central Park and export it as a PDF.'
 learning objectives:
     - Navigate the QGIS map canvas and manage layers.
     - Recognize point, line, and polygon layers and inspect their attributes.
-    - Find and download MapPLUTO and use the city data dictionary to interpret land-use codes.
+    - Find and download the three datasets and use the city data dictionary to interpret land-use codes.
     - Style tax lots by category, compose a print layout, and export a PDF.
-estimated time:
-    - 80 minutes
 installations:
     - qgis:
         description: 'Install and open the [QGIS desktop app](https://qgis.org/download/) before the workshop. The walkthrough was tested with QGIS 3.44.'
@@ -20,40 +18,62 @@ additional readings:
 ethical considerations:
     - 'MapPLUTO assigns one primary land-use category to each tax lot. The map simplifies mixed uses, and a blank code indicates missing information. Squirrel points record sightings during one survey. They do not measure where all squirrels live.'
 ---
-# Start here
+# Welcome to QGIS
 
-**What patterns can we see when we color tax lots by their primary land use?** You’ll map the area around the southwest corner of Central Park, where parkland meets residential and commercial blocks. In your final PDF, you’ll show the squirrel sightings and bike routes alongside land use.
+In this workshop, you’ll learn to use QGIS by mapping Columbus Circle and the southwest corner of Central Park. You’ll work with **vector data**, which uses shapes to represent features on a map. Each shapefile in the workshop stores one type of geometry.
 
-No GIS experience is required. You’ll follow the lesson in your browser and do the mapping in the QGIS desktop app. Save work as you go so you can pick up where you left off.
+| Geometry | Workshop layer | What it shows |
+| --- | --- | --- |
+| Points | Central Park squirrel sightings | A dot at each recorded sighting |
+| Lines | NYC bike routes | The path of each route segment |
+| Polygons | MapPLUTO tax lots | The area inside each lot boundary |
 
-| Time | Activity |
-| --- | --- |
-| 0–10 min | Get oriented and compare squirrel points with bike-route lines |
-| 10–25 min | Find MapPLUTO on NYC Open Data and open the workshop subset |
-| 25–45 min | Look up land-use codes and style tax lots by category |
-| 45–70 min | Create a print layout and export a PDF |
-| 70–80 min | Finish exports and interpret the map |
+You’ll set up a QGIS project, find and open the layers, and use NYC’s land-use codes to color the tax lots. Then you’ll combine all three layers in a print layout and export a PDF. No prior GIS experience is needed.
 
-### Prepare your files
+# Set up your QGIS project
 
-1. Download the [points and lines ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/points-and-lines.zip) and the [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip).
-2. Extract both ZIPs into a single project folder. Keep each shapefile’s companion files in the same folder with the same base name. In QGIS, you’ll open the `.shp` file.
-3. Open QGIS and save a new project in that folder as `intro-qgis.qgz` using **Project → Save As**.
+1. Create an **Intro to QGIS 2027** folder on your computer. Open QGIS, choose **Project → New**, then choose **Project → Save As**. Save the project in that folder as `intro-qgis.qgz`.
+2. Open **View → Panels** and check **Browser** and **Layers**. Use **Browser** to find files and basemaps. Use **Layers** to see which layers are in the project and change their visibility and order.
+3. In **Browser**, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap** and double-click **Open Street Map**. It appears in the Layers panel and gives you streets and place names for context. [QGIS guide to XYZ tiles](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#using-xyz-tile-services)
+4. Save the project. After you add the data layers, keep the basemap below them in the **Layers** panel. If the tiles are slow to load, continue with the workshop shapefiles and turn the basemap back on later.
+
+# Acquire the data
+
+### Download the workshop shapefiles together
+
+1. [Download all three workshop shapefiles in one ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/f8e79b713b49e99dbaafe9c49a10a67f05406899/uploads/intro-to-qgis-2027/intro-to-qgis-2027-data.zip).
+2. Extract the ZIP into a `data` subfolder inside your project folder. You’ll open `squirrel_sightings.shp`, `bike_routes.shp`, and `mappluto_midtown.shp` in the next exercises. Keep each `.shp` file next to its matching `.dbf`, `.shx`, `.prj`, and `.cpg` files so QGIS can read the geometry, attributes, and projection.
+
+The ZIP gives you ready-to-use layers for class. Its bike routes are current Manhattan routes near Central Park. Its MapPLUTO layer is a Midtown extract of the citywide 26v3 release. The included `data-sources.txt` records where all three layers came from.
+
+### Get the original datasets from the city
+
+**Squirrel sightings (points)**
+
+1. Open the [2018 Central Park Squirrel Census dataset](https://data.cityofnewyork.us/Environment/2018-Central-Park-Squirrel-Census-Squirrel-Data/vfnx-vebw/about_data) on NYC Open Data.
+2. Click **Export → Download file**. In **Export format**, select **Shapefile** and click **Download**.
+3. Extract the ZIP and open its `.shp` file in QGIS. It contains the point locations. The source table also records longitude in `X` and latitude in `Y`.
+
+**Bike routes (lines)**
+
+1. Open the [New York City Bike Routes dataset](https://data.cityofnewyork.us/dataset/New-York-City-Bike-Routes/mzxg-pwib/about_data) on NYC Open Data.
+2. Click **Export → Download file**. In **Export format**, select **Shapefile** and click **Download**.
+3. Extract the ZIP and open its `.shp` file in QGIS. The citywide download includes current and historic routes. To focus on current routes in Manhattan, use the layer’s **Filter** to keep records where `status` is **Current** and `boro` is **1**, then zoom to Central Park.
+
+**MapPLUTO (polygons)**
+
+1. Search NYC Open Data for **MapPLUTO** to see the dataset description and the agency that provides it. [MapPLUTO catalog entry](https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-Map-MapPLUTO-/f888-ni5f)
+2. Open NYC Planning’s download page. Under **Most Recent Release → MapPLUTO**, find **MapPLUTO - Shoreline Clipped (shp)** and click its **Download Files** link. [NYC Planning’s MapPLUTO releases](https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change)
+3. Extract the ZIP and open `MapPLUTO.shp` in QGIS. To follow the class example with the full citywide layer, zoom to Columbus Circle. [Direct citywide MapPLUTO 26v3 ZIP](https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/mappluto/nyc_mappluto_26v3_shp.zip)
 
 # One park, two layers
 
 The **map canvas** is where QGIS draws your map. Use the mouse wheel to zoom and the **Pan Map** tool to move around.
 
-1. From the top menu, open **View → Panels**. Check **Browser** if it is unchecked. Look for the Browser panel, usually on the left. It lists files and connections you can add to your map.
-2. Open **View → Panels** again and check **Layers** if it is unchecked. Look for the Layers panel, usually below Browser. It lists the layers in your project and lets you show, hide, and reorder them.
-3. Drag `squirrel_sightings.shp` and `bike_routes.shp` from your project folder into QGIS. Drag the squirrel layer above the bike routes in the Layers panel so the points draw on top.
-4. Right-click the squirrel layer and choose **Zoom to Layer**. Zoom out slightly to see the bike routes around the park. Use each layer’s checkbox to see it by itself and then see the two together.
-5. Select the squirrel layer, choose **Identify Features** and click one point. Look at its sighting ID and fur color. Select the bike-route layer, click a line segment and look for its street or facility name.
-6. Double-click the squirrel layer, open **Symbology**, and increase the marker **Size**. Open **Symbology** for the bike layer and increase the line **Width** slightly. Give the lines a different color from the points. Use **Apply** to see what each change does.
-
-:::info
-**Optional basemap.** In the Browser panel, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap**, then double-click **Open Street Map**. In the Layers panel, drag the new basemap below your data layers.
-:::
+1. Drag `squirrel_sightings.shp` and `bike_routes.shp` from the extracted `data` folder into QGIS. In the Layers panel, place the squirrel layer above the bike routes so the points draw on top. Keep OpenStreetMap at the bottom.
+2. Right-click the squirrel layer and choose **Zoom to Layer**. Zoom out slightly to see the bike routes around the park. Use each layer’s checkbox to see it by itself and then see the two together.
+3. Select the squirrel layer, choose **Identify Features** and click one point. Look at its sighting ID and fur color. Select the bike-route layer, click a line segment and look for its street or facility name.
+4. Double-click the squirrel layer, open **Symbology**, and increase the marker **Size**. Open **Symbology** for the bike layer and increase the line **Width** slightly. Give the lines a different color from the points. Use **Apply** to see what each change does.
 
 ![QGIS map preview of squirrel sightings as orange points and Manhattan bike routes as blue lines](/images/intro-to-qgis-2027/points-and-lines.png)
 
@@ -70,31 +90,21 @@ Which two statements describe the layers you just loaded? Select all that apply.
 - A shapefile always stores polygons.
 :::
 
-# Find and open MapPLUTO
-
-### Find the source
-
-1. Open the [NYC Open Data catalog](https://data.cityofnewyork.us/browse) and search for **MapPLUTO**. Pick [Primary Land Use Tax Lot Output – Map (MapPLUTO)](https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-Map-MapPLUTO-/f888-ni5f). Check the description and identify the agency that supplies it.
-2. Find the download options. For the official spatial releases and release notes, open [NYC Planning’s PLUTO and MapPLUTO downloads](https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change). Under **MapPLUTO**, find the **Shoreline Clipped** download for the latest release. For a citywide project you can download that archive, extract the file geodatabase, then drag the `.gdb` folder into QGIS or expand it in the Browser panel. For the live exercise, go straight to the much smaller workshop file below.
-3. Open the [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf). Search within it for `LandUse`. This field describes a tax lot’s primary land-use category. Keep the dictionary open.
-
-:::info
-PLUTO is also published as a CSV attribute table. The spatial MapPLUTO release supplies parcel geometry for drawing tax-lot polygons. The workshop ZIP contains a small teaching subset with those geometries and selected attributes.
-:::
+# Explore the MapPLUTO polygons
 
 ### Open the workshop subset
 
 :::info
 **If QGIS asks you to select a transformation:** In this example, MapPLUTO uses **New York Long Island State Plane (EPSG:2263)** and the OpenStreetMap project uses **Web Mercator (EPSG:3857)**. These are two different projected coordinate systems. Each row in the dialog offers a different way to convert between that same pair. QGIS applies the selected conversion as it draws the map so the tax lots and basemap line up.
 
-For this source and destination, choose the highlighted **NAD83 to WGS 84 (31)** option when it is available, then click **OK**. Its area of use covers New York City, which makes it appropriate for this workshop. If QGIS shows a different pair of coordinate systems, check that the suggested transformation’s area of use includes your study area. The prepared workshop subset uses WGS 84, so you might see a different dialog or proceed straight to the map. [QGIS guide to transformations](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html)
+For this source and destination, choose the highlighted **NAD83 to WGS 84 (31)** option when it is available, then click **OK**. Its area of use covers New York City, which makes it appropriate for this workshop. If QGIS shows a different pair of coordinate systems, check that the suggested transformation’s area of use includes your study area. QGIS may proceed straight to the map if a transformation is already saved. [QGIS guide to transformations](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html)
 :::
 
 ![QGIS Select Transformation dialog showing New York Long Island State Plane as the source, Web Mercator as the destination, and NAD83 to WGS 84 (31) highlighted in the first row](/images/intro-to-qgis-2027/mappluto-transformation.png)
 
-1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip) into QGIS.
+1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted `data` folder into QGIS. The MapPLUTO layer uses the original State Plane coordinate system.
 2. Right-click the new layer and choose **Zoom to Layer**. Zoom in toward the blocks southwest of Central Park, leaving a portion of the park in view.
-3. Right-click the layer and choose **Open Attribute Table**. Find `LandUse`. Look at one row, locate its `LandUse` value in the dictionary, and say what it means. The row also has a tax-lot identifier (`BBL`).
+3. Right-click the layer and choose **Open Attribute Table**. Find `LandUse`. Look up one row’s value in the dictionary to see what it means. The row also has a tax-lot identifier (`BBL`). [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf)
 4. Close the table and save your QGIS project.
 
 ### Challenge
