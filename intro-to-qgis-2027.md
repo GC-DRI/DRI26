@@ -22,7 +22,7 @@ ethical considerations:
 ---
 # Start here
 
-**What patterns can we see when we color tax lots by their primary land use?** You’ll make a map of the area around the southwest corner of Central Park, where parkland meets residential and commercial blocks.
+**What patterns can we see when we color tax lots by their primary land use?** You’ll map the area around the southwest corner of Central Park, where parkland meets residential and commercial blocks. In your final PDF, you’ll show the squirrel sightings and bike routes alongside land use.
 
 No GIS experience is required. You’ll follow the lesson in your browser and do the mapping in the QGIS desktop app. Save work as you go so you can pick up where you left off.
 
@@ -147,16 +147,40 @@ Which renderer should you use to give each land-use category a different color?
 
 # Make a layout and export
 
-1. Set the map view in QGIS to the blocks you want to show. Turn off unrelated layers. Rename the land-use layer **Primary land use** in the Layers panel.
-2. Choose **Project → New Print Layout**. Name it `Midtown Land Use`. Start with a single page. A landscape page works well for a map on the left and a legend on the right.
-3. Use **Add Item → Add Map** and draw a rectangle on the page. If you need to pan or zoom within that frame, select **Move Item Content**. **Select/Move Item** moves the frame itself. Leave space for a legend and source credit.
-4. Use **Add Item → Add Label** for your title, such as **Land Use near Central Park South**. In **Item Properties**, set the text and size. Add another label with a source credit, such as **Source: NYC Department of City Planning, MapPLUTO. Workshop subset.** The data version is in the ZIP’s source notes.
-5. Use **Add Item → Add Legend**. In the legend’s **Item Properties**, turn off **Auto update** if you need to remove entries. Keep the land-use layer and check that its categories use readable names. If time permits, add a scale bar.
-6. Choose **Layout → Export as PDF** and save `midtown-land-use.pdf` in your project folder. Open the exported file. Check that your title, map, legend, and credit are visible and fit on the page.
+### 1. Put all three layers in a map frame
 
-### Preview the result
+1. In the main QGIS window, turn on all three data layers. Drag **Squirrel sightings** to the top, **Bike routes** under it, and **MapPLUTO** below both. Rename the layers in the **Layers** panel so these names carry over to your legend. Use **Primary land use** for MapPLUTO. If you added the optional basemap, switch it off for this example.
+2. Pan and zoom to **Columbus Circle**, the round junction just outside the southwest corner of Central Park. Keep some of the park and several surrounding city blocks in view. Check that you can see the squirrel dots and bike-route lines over the colored tax lots.
+3. Choose **Project → New Print Layout**. Name it **Southwest Central Park**. In the print layout window, right-click the page and choose **Page Properties**. Set the page to **Letter** and **Landscape**.
+4. Choose **Add Item → Add Map** and drag out a frame on the left. Leave room above it for the title, to the right for the legend, and below for credits. Use **Move Item Content** to pan or zoom the map inside the frame. Use **Select/Move Item** to reposition the frame itself. [QGIS guide to the Print Layout](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html)
 
-![Example QGIS print layout with a colored tax-lot map near Central Park, labeled legend, and data source](/images/intro-to-qgis-2027/land-use-layout.png)
+![QGIS layout with a map frame on the left showing squirrel points, blue bike routes and colored tax lots around Columbus Circle](/images/intro-to-qgis-2027/layout-map-frame.png)
+
+### 2. Add a title and legend
+
+1. Choose **Add Item → Add Label** and draw a box above the map. In **Item Properties → Main Properties**, replace the sample text with **Southwest Central Park and Columbus Circle**. Use the font controls to make the title prominent. If the text wraps, widen the label box or reduce the font size.
+2. Choose **Add Item → Add Legend** and place it to the right of the map. In **Item Properties**, check that the **Map** is your map frame. Expand **Legend Items** and clear **Auto update** if you need to remove extra entries. Select an extra entry, such as the basemap, and use the minus button to remove it.
+3. Check that the legend explains all three kinds of marks. It should show a dot for **Squirrel sightings**, a line for **Bike routes**, and the named color swatches under **Primary land use**. [QGIS guide to legends](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_legend.html)
+
+![QGIS layout after adding the title above the map and a legend on the right for the point, line and polygon symbols](/images/intro-to-qgis-2027/layout-title-legend.png)
+
+### 3. Add a north arrow, scale bar, and sources
+
+1. Choose **Add Item → Add North Arrow** and draw a small box below your legend. In **Item Properties → Image rotation**, check that **Sync with map** points to your map frame. Add a small **N** label above the arrow if your chosen symbol has no letter. [QGIS guide to north arrows](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_image.html#the-north-arrow-item)
+2. Choose **Add Item → Add Scale Bar** and place it under the arrow. In **Item Properties**, link it to your map frame and choose **Single Box**. Under **Units**, choose **Feet** and use **ft** for the unit label. For the extent shown here, use **0** left segments and **2** right segments, with a **Fixed width** of **500** feet per segment. If you zoomed out or in more, adjust the segment width so the bar fits. [QGIS guide to scale bars](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_scale_bar.html)
+3. Add a small label below the map that credits **NYC Planning MapPLUTO**, **NYC DOT Bicycle Route Layer**, and the **2018 Central Park Squirrel Census**. Add your MapPLUTO version from the workshop ZIP’s source notes and credit **NYC Planning’s Area Map Standard, page 3** for the colors. Save your QGIS project.
+
+![QGIS layout with the north arrow and scale bar beneath the legend and source credits below the map](/images/intro-to-qgis-2027/layout-north-arrow-scale.png)
+
+### 4. Export and check the PDF
+
+1. In the print layout window, choose **Layout → Export as PDF**. Save it as `southwest-central-park.pdf` in your project folder.
+2. In **PDF Export Options**, use the default settings and click **OK**. Open the saved PDF from your project folder. [QGIS guide to PDF export](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/create_output.html#export-as-pdf)
+3. Check that the PDF shows all three layers around Columbus Circle and that the title, legend, north arrow, scale bar, and source credits fit on one page. If something is missing or clipped, adjust it in the print layout and export again.
+
+![Finished one-page map of southwest Central Park and Columbus Circle with all three layers, a title, legend, north arrow, scale bar and sources](/images/intro-to-qgis-2027/land-use-layout.png)
+
+[Download the finished example PDF](https://raw.githubusercontent.com/GC-DRI/DRI26/d4f9883563d962bb165e3893dc599ed7f7ca7a83/uploads/intro-to-qgis-2027/southwest-central-park-example.pdf)
 
 ### Challenge
 
