@@ -85,10 +85,12 @@ PLUTO is also published as a CSV attribute table. The spatial MapPLUTO release s
 ### Open the workshop subset
 
 :::info
-**If QGIS asks you to select a transformation:** The official MapPLUTO shapefile and an OpenStreetMap project can use different coordinate reference systems. A transformation tells QGIS how to translate the coordinates so the same streets and parcels line up on the map. QGIS applies it on the fly while drawing the layers.
+**If QGIS asks you to select a transformation:** In this example, MapPLUTO uses **New York Long Island State Plane (EPSG:2263)** and the OpenStreetMap project uses **Web Mercator (EPSG:3857)**. These are two different projected coordinate systems. Each row in the dialog offers a different way to convert between that same pair. QGIS applies the selected conversion as it draws the map so the tax lots and basemap line up.
 
-If the dialog shows New York Long Island State Plane (**EPSG:2263**) as the source and Web Mercator (**EPSG:3857**) as the destination, choose the highlighted **NAD83 to WGS 84 (31)** option when it is available, then click **OK**. Its area of use covers New York City, which makes it appropriate for this workshop. If QGIS shows a different pair of coordinate systems, check that the suggested transformation’s area of use includes your study area. The prepared workshop subset uses WGS 84, so you might see a different dialog or proceed straight to the map. [QGIS guide to transformations](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html)
+For this source and destination, choose the highlighted **NAD83 to WGS 84 (31)** option when it is available, then click **OK**. Its area of use covers New York City, which makes it appropriate for this workshop. If QGIS shows a different pair of coordinate systems, check that the suggested transformation’s area of use includes your study area. The prepared workshop subset uses WGS 84, so you might see a different dialog or proceed straight to the map. [QGIS guide to transformations](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html)
 :::
+
+![QGIS Select Transformation dialog showing New York Long Island State Plane as the source, Web Mercator as the destination, and NAD83 to WGS 84 (31) highlighted in the first row](/images/intro-to-qgis-2027/mappluto-transformation.png)
 
 1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip) into QGIS.
 2. Right-click the new layer and choose **Zoom to Layer**. Zoom in toward the blocks southwest of Central Park, leaving a portion of the park in view.
