@@ -35,6 +35,8 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 3. In **Browser**, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap** and double-click **Open Street Map**. It appears in the Layers panel and gives you streets and place names for context. [QGIS guide to XYZ tiles](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#using-xyz-tile-services)
 4. Save the project. After you add the data layers, keep the basemap below them in the **Layers** panel. If the tiles are slow to load, continue with the workshop shapefiles and turn the basemap back on later.
 
+![QGIS main window with the Browser panel above the Layers panel and OpenStreetMap highlighted under XYZ Tiles](/images/intro-to-qgis-2027/qgis-browser-basemap.png)
+
 # Acquire the data
 
 ### Download the workshop shapefiles together
@@ -43,6 +45,10 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 2. Extract the ZIP into a `data` subfolder inside your project folder. You’ll open `squirrel_sightings.shp`, `bike_routes.shp`, and `mappluto_midtown.shp` in the next exercises. Keep each `.shp` file next to its matching `.dbf`, `.shx`, `.prj`, and `.cpg` files so QGIS can read the geometry, attributes, and projection.
 
 The ZIP gives you ready-to-use layers for class. Its bike routes are current Manhattan routes near Central Park. Its MapPLUTO layer is a Midtown extract of the citywide 26v3 release. The included `data-sources.txt` records where all three layers came from.
+
+If you prefer to browse for a file in QGIS, choose **Layer → Add Layer → Add Vector Layer**. In the **Vector** tab, choose **File**, click **…** beside **Vector Dataset(s)**, select a `.shp` file from your `data` folder, and click **Add**. The exercises below show when to open each layer. [QGIS guide to opening vector files](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#loading-a-layer-from-a-file)
+
+![QGIS Data Source Manager with Vector selected, the workshop MapPLUTO shapefile in Vector Dataset(s), and the Add button highlighted](/images/intro-to-qgis-2027/qgis-add-vector.png)
 
 ### Get the original datasets from the city
 
@@ -121,12 +127,26 @@ The numbers in `LandUse` identify categories. Look up the category names in NYC 
 
 RGB gives the red, green, and blue values as decimal numbers. To write the same color in hex, convert each number to two hexadecimal digits, keep them in red-green-blue order, and add `#`. For example, the city’s Open Space category (`09`) uses RGB `153, 255, 102`. Those numbers become `99`, `FF`, and `66`, so the hex code is `#99FF66`. To see the conversion in QGIS, enter the three RGB numbers in the color dialog and read the **HTML notation** field before adjusting opacity.
 
-1. Double-click the MapPLUTO layer and select **Symbology**.
-2. Change **Single Symbol** to **Categorized**. Set **Value** to `LandUse` and click **Classify**.
-3. Double-click the swatch for a category, select **Simple fill**, and open **Fill color**. Enter the three decimal values in the **RGB** fields, or paste the equivalent hex value into **HTML notation**. Try `09` for the park first. Both inputs give the same fill color at the same opacity. [QGIS color selector guide](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/general_tools.html#color-selector)
-4. In the fill color dialog, set **Opacity** to **60%** to match the city's 40% transparency. Repeat for the categories in your subset and edit their **Legend** labels using the table. Use the final gray row for blank or other values. Click **Apply**, check the map and labels, then click **OK** and save.
+### Find the Symbology controls
 
-![QGIS Categorized symbology with LandUse selected and readable color labels for the tax-lot categories](/images/intro-to-qgis-2027/land-use-symbology.png)
+1. In the **Layers** panel, right-click the MapPLUTO layer and choose **Properties**. Choose **Symbology** in the left sidebar of the dialog.
+2. Change **Single Symbol** to **Categorized**. Set **Value** to `LandUse` and click **Classify**.
+
+![QGIS Layers panel with the MapPLUTO layer selected and Properties highlighted at the bottom of its right-click menu](/images/intro-to-qgis-2027/qgis-layer-properties-menu.png)
+
+![QGIS Layer Properties with Symbology selected on the left, Categorized and LandUse at the top, and Classify below the list](/images/intro-to-qgis-2027/land-use-symbology.png)
+
+### Set the fill and opacity
+
+1. In the list of categories, double-click the swatch next to `09`. In **Symbol Selector**, select **Simple Fill** and open the **Fill color** swatch.
+
+   ![QGIS Symbol Selector with Simple Fill selected and the green Fill color swatch below the symbol layer type](/images/intro-to-qgis-2027/qgis-simple-fill.png)
+
+2. Enter the three decimal values in the **RGB** fields, or paste the equivalent hex value into **HTML notation**. Both inputs give the same fill color at the same opacity. Set **Opacity** to **60%** to match the city's 40% transparency. [QGIS color selector guide](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/general_tools.html#color-selector)
+
+   ![QGIS fill color dialog for Open Space showing the red, green, and blue fields, HTML notation and opacity](/images/intro-to-qgis-2027/qgis-fill-color.png)
+
+3. Repeat for the categories in your subset and edit their **Legend** labels using the table. Use the final gray row for blank or other values. Click **Apply**, check the map and labels, then click **OK** and save.
 
 | LandUse | Short legend label | NYC Planning RGB | Equivalent hex |
 | --- | --- | --- | --- |
@@ -160,9 +180,12 @@ Which renderer should you use to give each land-use category a different color?
 1. In the main QGIS window, turn on all three data layers. Drag **Squirrel sightings** to the top, **Bike routes** under it, and **MapPLUTO** below both. Rename the layers in the **Layers** panel so these names carry over to your legend. Use **Primary land use** for MapPLUTO. If you added the optional basemap, switch it off for this example.
 2. Pan and zoom to **Columbus Circle**, the round junction just outside the southwest corner of Central Park. Keep some of the park and several surrounding city blocks in view. Check that you can see the squirrel dots and bike-route lines over the colored tax lots.
 3. Choose **Project → New Print Layout**. Name it **Southwest Central Park**. In the print layout window, right-click the page and choose **Page Properties**. Set the page to **Letter** and **Landscape**.
+
+   ![QGIS main window with the Project menu open and New Print Layout highlighted](/images/intro-to-qgis-2027/qgis-new-print-layout.png)
+
 4. Choose **Add Item → Add Map** and drag out a frame on the left. Leave room above it for the title, to the right for the legend, and below for credits. Use **Move Item Content** to pan or zoom the map inside the frame. Use **Select/Move Item** to reposition the frame itself. [QGIS guide to the Print Layout](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html)
 
-![QGIS layout with a map frame on the left showing squirrel points, blue bike routes and colored tax lots around Columbus Circle](/images/intro-to-qgis-2027/layout-map-frame.png)
+   ![QGIS Print Layout with the Add Item menu open and Add Map, Add Label, Add Legend, Add Scale Bar, and Add North Arrow highlighted](/images/intro-to-qgis-2027/layout-map-frame.png)
 
 ### 2. Add a title and legend
 
@@ -170,7 +193,7 @@ Which renderer should you use to give each land-use category a different color?
 2. Choose **Add Item → Add Legend** and place it to the right of the map. In **Item Properties**, check that the **Map** is your map frame. Expand **Legend Items** and clear **Auto update** if you need to remove extra entries. Select an extra entry, such as the basemap, and use the minus button to remove it.
 3. Check that the legend explains all three kinds of marks. It should show a dot for **Squirrel sightings**, a line for **Bike routes**, and the named color swatches under **Primary land use**. [QGIS guide to legends](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_legend.html)
 
-![QGIS layout after adding the title above the map and a legend on the right for the point, line and polygon symbols](/images/intro-to-qgis-2027/layout-title-legend.png)
+![QGIS Print Layout with the title above the map, a legend on the right, and the legend’s Item Properties open](/images/intro-to-qgis-2027/layout-title-legend.png)
 
 ### 3. Add a north arrow, scale bar, and sources
 
@@ -178,12 +201,18 @@ Which renderer should you use to give each land-use category a different color?
 2. Choose **Add Item → Add Scale Bar** and place it under the arrow. In **Item Properties**, link it to your map frame and choose **Single Box**. Under **Units**, choose **Feet** and use **ft** for the unit label. For the extent shown here, use **0** left segments and **2** right segments, with a **Fixed width** of **500** feet per segment. If you zoomed out or in more, adjust the segment width so the bar fits. [QGIS guide to scale bars](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_scale_bar.html)
 3. Add a small label below the map that credits **NYC Planning MapPLUTO**, **NYC DOT Bicycle Route Layer**, and the **2018 Central Park Squirrel Census**. Add your MapPLUTO version from the workshop ZIP’s source notes and credit **NYC Planning’s Area Map Standard, page 3** for the colors. Save your QGIS project.
 
-![QGIS layout with the north arrow and scale bar beneath the legend and source credits below the map](/images/intro-to-qgis-2027/layout-north-arrow-scale.png)
+![QGIS Print Layout with the north arrow and scale bar beneath the legend and the scale bar’s Item Properties open](/images/intro-to-qgis-2027/layout-north-arrow-scale.png)
 
 ### 4. Export and check the PDF
 
 1. In the print layout window, choose **Layout → Export as PDF**. Save it as `southwest-central-park.pdf` in your project folder.
-2. In **PDF Export Options**, use the default settings and click **OK**. Open the saved PDF from your project folder. [QGIS guide to PDF export](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/create_output.html#export-as-pdf)
+
+   ![QGIS Print Layout with the Layout menu open and Export as PDF highlighted](/images/intro-to-qgis-2027/qgis-layout-export.png)
+
+2. In **PDF Export Options**, keep the default settings and click **Save**. Open the saved PDF from your project folder. [QGIS guide to PDF export](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/create_output.html#export-as-pdf)
+
+   ![QGIS PDF Export Options dialog with the default settings and the Save button](/images/intro-to-qgis-2027/qgis-pdf-options.png)
+
 3. Check that the PDF shows all three layers around Columbus Circle and that the title, legend, north arrow, scale bar, and source credits fit on one page. If something is missing or clipped, adjust it in the print layout and export again.
 
 ![Finished one-page map of southwest Central Park and Columbus Circle with all three layers, a title, legend, north arrow, scale bar and sources](/images/intro-to-qgis-2027/land-use-layout.png)
