@@ -1,6 +1,6 @@
 ---
-title: 'Intro to QGIS 2027'
-cover title: 'Intro to QGIS 2027'
+title: 'Pedal to the Pecans'
+cover title: 'Pedal to the Pecans'
 description: 'Learn QGIS with three vector shapefiles. Map squirrel sightings as points, bike routes as lines, and MapPLUTO tax lots as polygons. Combine them in a map of southwest Central Park and export it as a PDF.'
 learning objectives:
     - Navigate the QGIS map canvas and manage layers.
@@ -32,7 +32,7 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 
 # Set up your QGIS project
 
-1. Create an **Intro to QGIS 2027** folder on your computer. Open QGIS, choose **Project → New**, then choose **Project → Save As**. Save the project in that folder as `intro-qgis.qgz`.
+1. Create a **Pedal to the Pecans** folder on your computer. Open QGIS, choose **Project → New**, then choose **Project → Save As**. Save the project in that folder as `intro-qgis.qgz`.
 2. Open **View → Panels** and check **Browser** and **Layers**. Use **Browser** to find files and basemaps. Use **Layers** to see which layers are in the project and change their visibility and order.
 3. In **Browser**, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap** and double-click **Open Street Map**. It appears in the Layers panel and gives you streets and place names for context. [QGIS guide to XYZ tiles](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#using-xyz-tile-services)
 4. Save the project. After you add the data layers, keep the basemap below them in the **Layers** panel. If the tiles are slow to load, continue with the workshop shapefiles and turn the basemap back on later.
