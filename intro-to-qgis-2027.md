@@ -107,29 +107,33 @@ A polygon. Its boundary encloses an area, so QGIS can fill it with color. A poin
 
 # Color tax lots by land use
 
-The numbers in `LandUse` identify categories. For example, `09` identifies open space and outdoor recreation. It does not indicate a quantity. The colors below are a workshop palette. You can compare other choices using [NYC Planning’s land-use map](https://zola.planninglabs.nyc/).
+The numbers in `LandUse` identify categories. Look up the category names in NYC Planning’s [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf). The RGB values and the 40% transparency in this workshop come from the **Land Uses** section on [page 3 of NYC Planning’s Area Map Standard](https://www.nyc.gov/assets/planning/download/pdf/applicants/applicant-portal/area_map_standard.pdf#page=3).
+
+### How RGB becomes hex
+
+RGB gives the red, green, and blue values as decimal numbers. To write the same color in hex, convert each number to two hexadecimal digits, keep them in red-green-blue order, and add `#`. For example, the city’s Open Space category (`09`) uses RGB `153, 255, 102`. Those numbers become `99`, `FF`, and `66`, so the hex code is `#99FF66`. To see the conversion in QGIS, enter the three RGB numbers in the color dialog and read the **HTML notation** field before adjusting opacity.
 
 1. Double-click the MapPLUTO layer and select **Symbology**.
 2. Change **Single Symbol** to **Categorized**. Set **Value** to `LandUse` and click **Classify**.
-3. In the category list, edit the **Legend** labels using the table below for the values shown in your subset. Double-click a color swatch to change its fill color. You can paste the hex value when you open the color picker. Start with the categories that stand out on your map, including `09` for the park.
-4. If the list includes a blank category or an **all other values** row, use a pale gray and label it **Unknown or other**. Click **Apply** and compare the canvas with your legend. Click **OK** and save.
+3. Double-click the swatch for a category, select **Simple fill**, and open **Fill color**. Enter the three decimal values in the **RGB** fields, or paste the equivalent hex value into **HTML notation**. Try `09` for the park first. Both inputs give the same fill color at the same opacity. [QGIS color selector guide](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/general_tools.html#color-selector)
+4. In the fill color dialog, set **Opacity** to **60%** to match the city's 40% transparency. Repeat for the categories in your subset and edit their **Legend** labels using the table. Use the final gray row for blank or other values. Click **Apply**, check the map and labels, then click **OK** and save.
 
 ![QGIS Categorized symbology with LandUse selected and readable color labels for the tax-lot categories](/images/intro-to-qgis-2027/land-use-symbology.png)
 
-| Code | Short legend label | Workshop color |
-| --- | --- | --- |
-| 01 | One- and two-family homes | `#F5E87C` |
-| 02 | Walk-up apartments | `#EDB95D` |
-| 03 | Elevator apartment buildings | `#D78642` |
-| 04 | Mixed housing and commercial | `#C26991` |
-| 05 | Commercial and offices | `#A83836` |
-| 06 | Industrial and manufacturing | `#7951A5` |
-| 07 | Transportation and utilities | `#3E748D` |
-| 08 | Public facilities and institutions | `#75B4D7` |
-| 09 | Open space and recreation | `#83AF72` |
-| 10 | Parking | `#9BA4B2` |
-| 11 | Vacant land | `#BBA47D` |
-| Blank or other | Unknown or other | `#EBEDEF` |
+| LandUse | Short legend label | NYC Planning RGB | Equivalent hex |
+| --- | --- | --- | --- |
+| 01 | One- and two-family homes | `255, 255, 179` | `#FFFFB3` |
+| 02 | Walk-up apartments | `255, 235, 138` | `#FFEB8A` |
+| 03 | Elevator apartment buildings | `255, 196, 0` | `#FFC400` |
+| 04 | Mixed housing and commercial | `255, 153, 102` | `#FF9966` |
+| 05 | Commercial and offices | `232, 51, 51` | `#E83333` |
+| 06 | Industrial and manufacturing | `171, 89, 201` | `#AB59C9` |
+| 07 | Transportation and utilities | `255, 204, 255` | `#FFCCFF` |
+| 08 | Public facilities and institutions | `46, 109, 255` | `#2E6DFF` |
+| 09 | Open space and recreation | `153, 255, 102` | `#99FF66` |
+| 10 | Parking | `170, 170, 170` | `#AAAAAA` |
+| 11 | Vacant land | `46, 46, 46` | `#2E2E2E` |
+| Blank or other | Unknown or other | `235, 235, 235` | `#EBEBEB` |
 
 ## Evaluation
 
