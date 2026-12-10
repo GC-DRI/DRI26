@@ -15,8 +15,6 @@ additional readings:
     - '[QGIS training manual on symbology](https://docs.qgis.org/3.44/en/docs/training_manual/basic_map/symbology.html)'
     - '[QGIS training manual on print layouts](https://docs.qgis.org/3.44/en/docs/training_manual/map_composer/map_composer.html)'
     - '[NYC Planning land-use and zoning map](https://zola.planninglabs.nyc/)'
-ethical considerations:
-    - 'MapPLUTO assigns one primary land-use category to each tax lot. The map simplifies mixed uses, and a blank code indicates missing information. Squirrel points record sightings during one survey. They do not measure where all squirrels live.'
 ---
 # Welcome to QGIS
 
