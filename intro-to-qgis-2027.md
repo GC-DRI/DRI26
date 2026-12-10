@@ -42,12 +42,18 @@ No GIS experience is required. You’ll follow the lesson in your browser and do
 
 # One park, two layers
 
-Find the **Browser** panel for files, the **Layers** panel for what is in the project, and the **map canvas** where QGIS draws the layers. If you don’t see a panel, turn it on under **View → Panels**. Use the mouse wheel to zoom and the **Pan Map** tool to move the view.
+The **map canvas** is where QGIS draws your map. Use the mouse wheel to zoom and the **Pan Map** tool to move around.
 
-1. Drag `squirrel_sightings.shp` and `bike_routes.shp` from your project folder into QGIS. Drag the squirrel layer above the bike routes in the Layers panel so the points draw on top.
-2. Right-click the squirrel layer and choose **Zoom to Layer**. Zoom out slightly to see the bike routes around the park. Use each layer’s checkbox to see it by itself and then see the two together.
-3. Select the squirrel layer, choose **Identify Features** and click one point. Look at its sighting ID and fur color. Select the bike-route layer, click a line segment and look for its street or facility name.
-4. Double-click the squirrel layer, open **Symbology**, and increase the marker **Size**. Open **Symbology** for the bike layer and increase the line **Width** slightly. Give the lines a different color from the points. Use **Apply** to see what each change does.
+1. From the top menu, open **View → Panels**. Check **Browser** if it is unchecked. Look for the Browser panel, usually on the left. It lists files and connections you can add to your map.
+2. Open **View → Panels** again and check **Layers** if it is unchecked. Look for the Layers panel, usually below Browser. It lists the layers in your project and lets you show, hide, and reorder them.
+3. Drag `squirrel_sightings.shp` and `bike_routes.shp` from your project folder into QGIS. Drag the squirrel layer above the bike routes in the Layers panel so the points draw on top.
+4. Right-click the squirrel layer and choose **Zoom to Layer**. Zoom out slightly to see the bike routes around the park. Use each layer’s checkbox to see it by itself and then see the two together.
+5. Select the squirrel layer, choose **Identify Features** and click one point. Look at its sighting ID and fur color. Select the bike-route layer, click a line segment and look for its street or facility name.
+6. Double-click the squirrel layer, open **Symbology**, and increase the marker **Size**. Open **Symbology** for the bike layer and increase the line **Width** slightly. Give the lines a different color from the points. Use **Apply** to see what each change does.
+
+:::info
+**Optional basemap.** In the Browser panel, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap**, then double-click **Open Street Map**. In the Layers panel, drag the new basemap below your data layers.
+:::
 
 ![QGIS map preview of squirrel sightings as orange points and Manhattan bike routes as blue lines](/images/intro-to-qgis-2027/points-and-lines.png)
 
@@ -77,6 +83,12 @@ PLUTO is also published as a CSV attribute table. The spatial MapPLUTO release s
 :::
 
 ### Open the workshop subset
+
+:::info
+**If QGIS asks you to select a transformation:** The official MapPLUTO shapefile and an OpenStreetMap project can use different coordinate reference systems. A transformation tells QGIS how to translate the coordinates so the same streets and parcels line up on the map. QGIS applies it on the fly while drawing the layers.
+
+If the dialog shows New York Long Island State Plane (**EPSG:2263**) as the source and Web Mercator (**EPSG:3857**) as the destination, choose the highlighted **NAD83 to WGS 84 (31)** option when it is available, then click **OK**. Its area of use covers New York City, which makes it appropriate for this workshop. If QGIS shows a different pair of coordinate systems, check that the suggested transformation’s area of use includes your study area. The prepared workshop subset uses WGS 84, so you might see a different dialog or proceed straight to the map. [QGIS guide to transformations](https://docs.qgis.org/3.44/en/docs/user_manual/working_with_projections/working_with_projections.html)
+:::
 
 1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted [MapPLUTO workshop ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/07e116bc4205b9706f1164179c0f84e482c5effb/uploads/intro-to-qgis-2027/mappluto-midtown.zip) into QGIS.
 2. Right-click the new layer and choose **Zoom to Layer**. Zoom in toward the blocks southwest of Central Park, leaving a portion of the park in view.
