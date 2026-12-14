@@ -63,45 +63,121 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 
 # Acquire the data
 
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
 ### Download the workshop shapefiles together
 
-1. [Download all three workshop shapefiles in one ZIP](https://raw.githubusercontent.com/GC-DRI/DRI26/f8e79b713b49e99dbaafe9c49a10a67f05406899/uploads/intro-to-qgis-2027/intro-to-qgis-2027-data.zip).
-2. Extract the ZIP into a `data` subfolder inside your project folder. You’ll open `squirrel_sightings.shp`, `bike_routes.shp`, and `mappluto_midtown.shp` in the next exercises. Keep each `.shp` file next to its matching `.dbf`, `.shx`, `.prj`, and `.cpg` files so QGIS can read the geometry, attributes, and projection.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Download the workshop ZIP</p>
+    <p><a href="https://raw.githubusercontent.com/GC-DRI/DRI26/f8e79b713b49e99dbaafe9c49a10a67f05406899/uploads/intro-to-qgis-2027/intro-to-qgis-2027-data.zip">Download all three workshop shapefiles</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Extract the ZIP into your project folder</p>
+    <p>Use a <code>data</code> subfolder. Keep each <code>.shp</code> beside its matching <code>.dbf</code>, <code>.shx</code>, <code>.prj</code>, and <code>.cpg</code> files.</p>
+    <p>You’ll open <code>squirrel_sightings.shp</code>, <code>bike_routes.shp</code>, and <code>mappluto_midtown.shp</code>.</p>
+  </li>
+</ol>
 
 The ZIP gives you ready-to-use layers for class. Its bike routes are current Manhattan routes near Central Park. Its MapPLUTO layer is a Midtown extract of the citywide 26v3 release. The included `data-sources.txt` records where all three layers came from.
 
-If you prefer to browse for a file in QGIS, choose **Layer → Add Layer → Add Vector Layer**. In the **Vector** tab, choose **File**, click **…** beside **Vector Dataset(s)**, select a `.shp` file from your `data` folder, and click **Add**. The exercises below show when to open each layer. [QGIS guide to opening vector files](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#loading-a-layer-from-a-file)
+### Open a shapefile with the Data Source Manager
 
-![QGIS Data Source Manager with Vector selected, the workshop MapPLUTO shapefile in Vector Dataset(s), and the Add button highlighted](/images/intro-to-qgis-2027/qgis-add-vector.png)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open the Vector tab</p>
+    <p class="pecans-path"><kbd>Layer</kbd> <span aria-hidden="true">→</span> <kbd>Add Layer</kbd> <span aria-hidden="true">→</span> <kbd>Add Vector Layer</kbd></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Choose the shapefile</p>
+    <p class="pecans-path"><kbd>Vector</kbd> <span aria-hidden="true">→</span> <kbd>File</kbd> <span aria-hidden="true">→</span> <kbd>Vector Dataset(s) …</kbd> <span aria-hidden="true">→</span> <kbd>Add</kbd></p>
+    <p>Click <strong>…</strong>, select a <code>.shp</code> file in your <code>data</code> folder, and click <strong>Add</strong>. The exercises show which layers to open. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#loading-a-layer-from-a-file">QGIS guide to opening vector files</a></p>
+    <img src="/images/intro-to-qgis-2027/qgis-add-vector.png" alt="QGIS Data Source Manager with Vector selected, the workshop MapPLUTO shapefile in Vector Dataset(s), and the Add button highlighted" />
+  </li>
+</ol>
 
 ### Get the original datasets from the city
 
-**Squirrel sightings (points)**
+#### Squirrel sightings (points)
 
-1. Open the [2018 Central Park Squirrel Census dataset](https://data.cityofnewyork.us/Environment/2018-Central-Park-Squirrel-Census-Squirrel-Data/vfnx-vebw/about_data) on NYC Open Data.
-2. Click **Export → Download file**. In **Export format**, select **Shapefile** and click **Download**.
-3. Extract the ZIP and open its `.shp` file in QGIS. It contains the point locations. The source table also records longitude in `X` and latitude in `Y`.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open the source dataset</p>
+    <p><a href="https://data.cityofnewyork.us/Environment/2018-Central-Park-Squirrel-Census-Squirrel-Data/vfnx-vebw/about_data">2018 Central Park Squirrel Census on NYC Open Data</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Download the Shapefile</p>
+    <p class="pecans-path"><kbd>Export</kbd> <span aria-hidden="true">→</span> <kbd>Download file</kbd> <span aria-hidden="true">→</span> <kbd>Export format</kbd> <span aria-hidden="true">→</span> <kbd>Shapefile</kbd> <span aria-hidden="true">→</span> <kbd>Download</kbd></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Extract the ZIP and open the point layer</p>
+    <p>Open the <code>.shp</code> file in QGIS. The source table records longitude in <code>X</code> and latitude in <code>Y</code>.</p>
+  </li>
+</ol>
 
-**Bike routes (lines)**
+#### Bike routes (lines)
 
-1. Open the [New York City Bike Routes dataset](https://data.cityofnewyork.us/dataset/New-York-City-Bike-Routes/mzxg-pwib/about_data) on NYC Open Data.
-2. Click **Export → Download file**. In **Export format**, select **Shapefile** and click **Download**.
-3. Extract the ZIP and open its `.shp` file in QGIS. The citywide download includes current and historic routes. To focus on current routes in Manhattan, use the layer’s **Filter** to keep records where `status` is **Current** and `boro` is **1**, then zoom to Central Park.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open the source dataset</p>
+    <p><a href="https://data.cityofnewyork.us/dataset/New-York-City-Bike-Routes/mzxg-pwib/about_data">New York City Bike Routes on NYC Open Data</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Download the Shapefile</p>
+    <p class="pecans-path"><kbd>Export</kbd> <span aria-hidden="true">→</span> <kbd>Download file</kbd> <span aria-hidden="true">→</span> <kbd>Export format</kbd> <span aria-hidden="true">→</span> <kbd>Shapefile</kbd> <span aria-hidden="true">→</span> <kbd>Download</kbd></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Extract the ZIP and open the route layer</p>
+    <p>Open the <code>.shp</code> file in QGIS. For current routes in Manhattan, use the layer’s <strong>Filter</strong> to keep <code>status</code> = <strong>Current</strong> and <code>boro</code> = <strong>1</strong>. Zoom to Central Park.</p>
+  </li>
+</ol>
 
-**MapPLUTO (polygons)**
+#### MapPLUTO (polygons)
 
-1. Search NYC Open Data for **MapPLUTO** to see the dataset description and the agency that provides it. [MapPLUTO catalog entry](https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-Map-MapPLUTO-/f888-ni5f)
-2. Open NYC Planning’s download page. Under **Most Recent Release → MapPLUTO**, find **MapPLUTO - Shoreline Clipped (shp)** and click its **Download Files** link. [NYC Planning’s MapPLUTO releases](https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change)
-3. Extract the ZIP and open `MapPLUTO.shp` in QGIS. To follow the class example with the full citywide layer, zoom to Columbus Circle. [Direct citywide MapPLUTO 26v3 ZIP](https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/mappluto/nyc_mappluto_26v3_shp.zip)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Find MapPLUTO on NYC Open Data</p>
+    <p>Check the description and the agency that provides the data. <a href="https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-Map-MapPLUTO-/f888-ni5f">MapPLUTO catalog entry</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Find the shoreline-clipped Shapefile</p>
+    <p class="pecans-path"><kbd>Most Recent Release</kbd> <span aria-hidden="true">→</span> <kbd>MapPLUTO</kbd> <span aria-hidden="true">→</span> <kbd>Shoreline Clipped (shp)</kbd> <span aria-hidden="true">→</span> <kbd>Download Files</kbd></p>
+    <p><a href="https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change">NYC Planning’s MapPLUTO releases</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Extract the ZIP and open the polygon layer</p>
+    <p>Open <code>MapPLUTO.shp</code> in QGIS. Zoom to Columbus Circle to follow the class example with the full citywide layer. <a href="https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/mappluto/nyc_mappluto_26v3_shp.zip">Direct citywide MapPLUTO 26v3 ZIP</a></p>
+  </li>
+</ol>
 
 # One park, two layers
 
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
 The **map canvas** is where QGIS draws your map. Use the mouse wheel to zoom and the **Pan Map** tool to move around.
 
-1. Drag `squirrel_sightings.shp` and `bike_routes.shp` from the extracted `data` folder into QGIS. In the Layers panel, place the squirrel layer above the bike routes so the points draw on top. Keep OpenStreetMap at the bottom.
-2. Right-click the squirrel layer and choose **Zoom to Layer**. Zoom out slightly to see the bike routes around the park. Use each layer’s checkbox to see it by itself and then see the two together.
-3. Select the squirrel layer, choose **Identify Features** and click one point. Look at its sighting ID and fur color. Select the bike-route layer, click a line segment and look for its street or facility name.
-4. Double-click the squirrel layer, open **Symbology**, and increase the marker **Size**. Open **Symbology** for the bike layer and increase the line **Width** slightly. Give the lines a different color from the points. Use **Apply** to see what each change does.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Add the point and line layers</p>
+    <p>Drag <code>squirrel_sightings.shp</code> and <code>bike_routes.shp</code> from the extracted <code>data</code> folder onto the map.</p>
+    <p>In <strong>Layers</strong>, place squirrel sightings above bike routes and keep OpenStreetMap at the bottom.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Zoom to the park</p>
+    <p class="pecans-path"><kbd>Right-click the squirrel layer</kbd> <span aria-hidden="true">→</span> <kbd>Zoom to Layer</kbd></p>
+    <p>Zoom out slightly. Toggle the layer checkboxes to compare the dots and lines on their own and together.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Inspect one feature from each layer</p>
+    <p class="pecans-path"><kbd>Select a layer</kbd> <span aria-hidden="true">→</span> <kbd>Identify Features</kbd> <span aria-hidden="true">→</span> <kbd>Click a point or line</kbd></p>
+    <p>Look for sighting ID and fur color in the squirrel layer. Look for the street or facility name in the bike-route layer.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Style the two layers</p>
+    <p class="pecans-path"><kbd>Double-click a layer</kbd> <span aria-hidden="true">→</span> <kbd>Symbology</kbd></p>
+    <p>Increase the squirrel marker <strong>Size</strong> and the bike line <strong>Width</strong>. Use different colors for points and lines, then click <strong>Apply</strong>.</p>
+  </li>
+</ol>
 
 ![QGIS map preview of squirrel sightings as orange points and Manhattan bike routes as blue lines](/images/intro-to-qgis-2027/points-and-lines.png)
 
@@ -120,6 +196,8 @@ Which two statements describe the layers you just loaded? Select all that apply.
 
 # Explore the MapPLUTO polygons
 
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
 ### Open the workshop subset
 
 :::info
@@ -130,10 +208,26 @@ For this source and destination, choose the highlighted **NAD83 to WGS 84 (31)**
 
 ![QGIS Select Transformation dialog showing New York Long Island State Plane as the source, Web Mercator as the destination, and NAD83 to WGS 84 (31) highlighted in the first row](/images/intro-to-qgis-2027/mappluto-transformation.png)
 
-1. Turn off the squirrel and bike-route layers. Drag `mappluto_midtown.shp` from the extracted `data` folder into QGIS. The MapPLUTO layer uses the original State Plane coordinate system.
-2. Right-click the new layer and choose **Zoom to Layer**. Zoom in toward the blocks southwest of Central Park, leaving a portion of the park in view.
-3. Right-click the layer and choose **Open Attribute Table**. Find `LandUse`. Look up one row’s value in the dictionary to see what it means. The row also has a tax-lot identifier (`BBL`). [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf)
-4. Close the table and save your QGIS project.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open the tax-lot layer</p>
+    <p>Turn off squirrel sightings and bike routes. Drag <code>mappluto_midtown.shp</code> from the extracted <code>data</code> folder into QGIS. The extract uses the original State Plane coordinate system.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Zoom in toward Central Park South</p>
+    <p class="pecans-path"><kbd>Right-click MapPLUTO</kbd> <span aria-hidden="true">→</span> <kbd>Zoom to Layer</kbd></p>
+    <p>Keep a portion of the park and the surrounding blocks in view.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Look up a land-use code</p>
+    <p class="pecans-path"><kbd>Right-click MapPLUTO</kbd> <span aria-hidden="true">→</span> <kbd>Open Attribute Table</kbd> <span aria-hidden="true">→</span> <kbd>LandUse</kbd></p>
+    <p>Choose a code from one row and look up what it means. The <code>BBL</code> field is the tax-lot identifier. <a href="https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf">PLUTO Data Dictionary</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Close the table and save</p>
+    <p class="pecans-path"><kbd>Project</kbd> <span aria-hidden="true">→</span> <kbd>Save</kbd></p>
+  </li>
+</ol>
 
 ### Challenge
 
@@ -145,6 +239,8 @@ A polygon. Its boundary encloses an area, so QGIS can fill it with color. A poin
 
 # Color tax lots by land use
 
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
 The numbers in `LandUse` identify categories. Look up the category names in NYC Planning’s [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf). The RGB values and the 40% transparency in this workshop come from the **Land Uses** section on [page 3 of NYC Planning’s Area Map Standard](https://www.nyc.gov/assets/planning/download/pdf/applicants/applicant-portal/area_map_standard.pdf#page=3).
 
 ### How RGB becomes hex
@@ -153,24 +249,39 @@ RGB gives the red, green, and blue values as decimal numbers. To write the same 
 
 ### Find the Symbology controls
 
-1. In the **Layers** panel, right-click the MapPLUTO layer and choose **Properties**. Choose **Symbology** in the left sidebar of the dialog.
-2. Change **Single Symbol** to **Categorized**. Set **Value** to `LandUse` and click **Classify**.
-
-![QGIS Layers panel with the MapPLUTO layer selected and Properties highlighted at the bottom of its right-click menu](/images/intro-to-qgis-2027/qgis-layer-properties-menu.png)
-
-![QGIS Layer Properties with Symbology selected on the left, Categorized and LandUse at the top, and Classify below the list](/images/intro-to-qgis-2027/land-use-symbology.png)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open Layer Properties</p>
+    <p class="pecans-path"><kbd>Right-click MapPLUTO</kbd> <span aria-hidden="true">→</span> <kbd>Properties</kbd> <span aria-hidden="true">→</span> <kbd>Symbology</kbd></p>
+    <img src="/images/intro-to-qgis-2027/qgis-layer-properties-menu.png" alt="MapPLUTO layer selected with Properties highlighted at the bottom of its right-click menu" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Classify the tax lots</p>
+    <p class="pecans-path"><kbd>Categorized</kbd> <span aria-hidden="true">→</span> <kbd>Value: LandUse</kbd> <span aria-hidden="true">→</span> <kbd>Classify</kbd></p>
+    <p>Change the renderer from <strong>Single Symbol</strong> to <strong>Categorized</strong>. Set <strong>Value</strong> to <code>LandUse</code>, then click <strong>Classify</strong>.</p>
+    <img src="/images/intro-to-qgis-2027/land-use-symbology.png" alt="Layer Properties with Symbology selected, LandUse as the Value, and the Classify button beneath the categories" />
+  </li>
+</ol>
 
 ### Set the fill and opacity
 
-1. In the list of categories, double-click the swatch next to `09`. In **Symbol Selector**, select **Simple Fill** and open the **Fill color** swatch.
-
-   ![QGIS Symbol Selector with Simple Fill selected and the green Fill color swatch below the symbol layer type](/images/intro-to-qgis-2027/qgis-simple-fill.png)
-
-2. Enter the three decimal values in the **RGB** fields, or paste the equivalent hex value into **HTML notation**. Both inputs give the same fill color at the same opacity. Set **Opacity** to **60%** to match the city's 40% transparency. [QGIS color selector guide](https://docs.qgis.org/3.44/en/docs/user_manual/introduction/general_tools.html#color-selector)
-
-   ![QGIS fill color dialog for Open Space showing the red, green, and blue fields, HTML notation and opacity](/images/intro-to-qgis-2027/qgis-fill-color.png)
-
-3. Repeat for the categories in your subset and edit their **Legend** labels using the table. Use the final gray row for blank or other values. Click **Apply**, check the map and labels, then click **OK** and save.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open the fill color for open space</p>
+    <p class="pecans-path"><kbd>Double-click the swatch for 09</kbd> <span aria-hidden="true">→</span> <kbd>Simple Fill</kbd> <span aria-hidden="true">→</span> <kbd>Fill color</kbd></p>
+    <img src="/images/intro-to-qgis-2027/qgis-simple-fill.png" alt="QGIS Symbol Selector with Simple Fill selected and the green Fill color swatch" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Set the color and opacity</p>
+    <p>Enter <strong>153, 255, 102</strong> in the RGB fields or <code>#99FF66</code> in <strong>HTML notation</strong>. Set <strong>Opacity</strong> to <strong>60%</strong>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/introduction/general_tools.html#color-selector">QGIS color selector guide</a></p>
+    <img src="/images/intro-to-qgis-2027/qgis-fill-color.png" alt="Open Space fill color dialog showing RGB, HTML notation and 60% opacity" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Repeat for the categories in your subset</p>
+    <p>Use the table for each fill color and <strong>Legend</strong> label. Use the final gray row for blank or other values.</p>
+    <p class="pecans-path"><kbd>Apply</kbd> <span aria-hidden="true">→</span> <kbd>Check the map and labels</kbd> <span aria-hidden="true">→</span> <kbd>OK</kbd> <span aria-hidden="true">→</span> <kbd>Save project</kbd></p>
+  </li>
+</ol>
 
 | LandUse | Short legend label | NYC Planning RGB | Equivalent hex |
 | --- | --- | --- | --- |
@@ -199,45 +310,97 @@ Which renderer should you use to give each land-use category a different color?
 
 # Make a layout and export
 
-### 1. Put all three layers in a map frame
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
 
-1. In the main QGIS window, turn on all three data layers. Drag **Squirrel sightings** to the top, **Bike routes** under it, and **MapPLUTO** below both. Rename the layers in the **Layers** panel so these names carry over to your legend. Use **Primary land use** for MapPLUTO. If you added the optional basemap, switch it off for this example.
-2. Pan and zoom to **Columbus Circle**, the round junction just outside the southwest corner of Central Park. Keep some of the park and several surrounding city blocks in view. Check that you can see the squirrel dots and bike-route lines over the colored tax lots.
-3. Choose **Project → New Print Layout**. Name it **Southwest Central Park**. In the print layout window, right-click the page and choose **Page Properties**. Set the page to **Letter** and **Landscape**.
+### Put all three layers in a map frame
 
-   ![QGIS main window with the Project menu open and New Print Layout highlighted](/images/intro-to-qgis-2027/qgis-new-print-layout.png)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Show the three layers together</p>
+    <p>In the main QGIS window, put <strong>Squirrel sightings</strong> above <strong>Bike routes</strong>, with <strong>Primary land use</strong> (MapPLUTO) below both. Rename the layers so those names carry over to the legend. Turn off the optional basemap for this layout.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Focus on Columbus Circle</p>
+    <p>Zoom to the round junction just outside the southwest corner of Central Park. Show part of the park and several city blocks. Check that squirrel dots and bike-route lines show above the colored tax lots.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Create a print layout</p>
+    <p class="pecans-path"><kbd>Project</kbd> <span aria-hidden="true">→</span> <kbd>New Print Layout</kbd></p>
+    <p>Name it <strong>Southwest Central Park</strong>. Right-click the layout page, choose <strong>Page Properties</strong>, and set <strong>Letter</strong> and <strong>Landscape</strong>.</p>
+    <img src="/images/intro-to-qgis-2027/qgis-new-print-layout.png" alt="QGIS Project menu with New Print Layout highlighted" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Draw a map frame</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add Map</kbd></p>
+    <p>Draw the frame on the left. Leave room above for the title, to the right for the legend, and below for credits.</p>
+    <p>Use <strong>Move Item Content</strong> to pan or zoom inside the frame. Use <strong>Select/Move Item</strong> to move the frame itself. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html">QGIS guide to the Print Layout</a></p>
+    <img src="/images/intro-to-qgis-2027/layout-map-frame.png" alt="QGIS Add Item menu highlighting Add Map, Add Label, Add Legend, Add Scale Bar, and Add North Arrow" />
+  </li>
+</ol>
 
-4. Choose **Add Item → Add Map** and drag out a frame on the left. Leave room above it for the title, to the right for the legend, and below for credits. Use **Move Item Content** to pan or zoom the map inside the frame. Use **Select/Move Item** to reposition the frame itself. [QGIS guide to the Print Layout](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html)
+### Add a title and legend
 
-   ![QGIS Print Layout with the Add Item menu open and Add Map, Add Label, Add Legend, Add Scale Bar, and Add North Arrow highlighted](/images/intro-to-qgis-2027/layout-map-frame.png)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Place the title above the map</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add Label</kbd></p>
+    <p>Draw a box above the map. Replace the sample text in <strong>Item Properties → Main Properties</strong> with <strong>Southwest Central Park and Columbus Circle</strong>. If the title wraps, widen the box or reduce the font size.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Add the legend on the right</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add Legend</kbd> <span aria-hidden="true">→</span> <kbd>Item Properties</kbd></p>
+    <p>Set <strong>Map</strong> to your map frame. To remove extra entries, expand <strong>Legend Items</strong>, clear <strong>Auto update</strong>, select the entry, and click <strong>−</strong>.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Check all three symbols</p>
+    <p>Look for a dot for <strong>Squirrel sightings</strong>, a line for <strong>Bike routes</strong>, and named color swatches under <strong>Primary land use</strong>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_legend.html">QGIS guide to legends</a></p>
+    <img src="/images/intro-to-qgis-2027/layout-title-legend.png" alt="Print Layout with the title and legend on the page and the legend’s Item Properties open" />
+  </li>
+</ol>
 
-### 2. Add a title and legend
+### Add a north arrow, scale bar, and sources
 
-1. Choose **Add Item → Add Label** and draw a box above the map. In **Item Properties → Main Properties**, replace the sample text with **Southwest Central Park and Columbus Circle**. Use the font controls to make the title prominent. If the text wraps, widen the label box or reduce the font size.
-2. Choose **Add Item → Add Legend** and place it to the right of the map. In **Item Properties**, check that the **Map** is your map frame. Expand **Legend Items** and clear **Auto update** if you need to remove extra entries. Select an extra entry, such as the basemap, and use the minus button to remove it.
-3. Check that the legend explains all three kinds of marks. It should show a dot for **Squirrel sightings**, a line for **Bike routes**, and the named color swatches under **Primary land use**. [QGIS guide to legends](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_legend.html)
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Add a north arrow</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add North Arrow</kbd></p>
+    <p>Draw a small box below the legend. Under <strong>Item Properties → Image rotation</strong>, check that <strong>Sync with map</strong> points to your map frame. Add a small <strong>N</strong> above the arrow if it has no letter. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_image.html#the-north-arrow-item">QGIS guide to north arrows</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Add a scale bar</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add Scale Bar</kbd> <span aria-hidden="true">→</span> <kbd>Item Properties</kbd></p>
+    <p>Place it under the arrow, link it to your map frame, and choose <strong>Single Box</strong>.</p>
+    <ul class="pecans-branches"><li><strong>Units</strong> — Feet, label <code>ft</code></li><li><strong>Segments</strong> — 0 left, 2 right</li><li><strong>Fixed width</strong> — 500 ft per segment for the example extent</li></ul>
+    <p>Adjust the segment width to fit if you changed the zoom. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_scale_bar.html">QGIS guide to scale bars</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Credit the sources and save</p>
+    <p class="pecans-path"><kbd>Add Item</kbd> <span aria-hidden="true">→</span> <kbd>Add Label</kbd></p>
+    <p>Below the map, credit <strong>NYC Planning MapPLUTO</strong> with its version from the ZIP’s source notes, the <strong>NYC DOT Bicycle Route Layer</strong>, and the <strong>2018 Central Park Squirrel Census</strong>. Credit <strong>NYC Planning’s Area Map Standard, page 3</strong> for the colors. Save your project.</p>
+    <img src="/images/intro-to-qgis-2027/layout-north-arrow-scale.png" alt="Print Layout with the north arrow and scale bar beneath the legend and the scale bar’s Item Properties open" />
+  </li>
+</ol>
 
-![QGIS Print Layout with the title above the map, a legend on the right, and the legend’s Item Properties open](/images/intro-to-qgis-2027/layout-title-legend.png)
+### Export and check the PDF
 
-### 3. Add a north arrow, scale bar, and sources
-
-1. Choose **Add Item → Add North Arrow** and draw a small box below your legend. In **Item Properties → Image rotation**, check that **Sync with map** points to your map frame. Add a small **N** label above the arrow if your chosen symbol has no letter. [QGIS guide to north arrows](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_image.html#the-north-arrow-item)
-2. Choose **Add Item → Add Scale Bar** and place it under the arrow. In **Item Properties**, link it to your map frame and choose **Single Box**. Under **Units**, choose **Feet** and use **ft** for the unit label. For the extent shown here, use **0** left segments and **2** right segments, with a **Fixed width** of **500** feet per segment. If you zoomed out or in more, adjust the segment width so the bar fits. [QGIS guide to scale bars](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/layout_items/layout_scale_bar.html)
-3. Add a small label below the map that credits **NYC Planning MapPLUTO**, **NYC DOT Bicycle Route Layer**, and the **2018 Central Park Squirrel Census**. Add your MapPLUTO version from the workshop ZIP’s source notes and credit **NYC Planning’s Area Map Standard, page 3** for the colors. Save your QGIS project.
-
-![QGIS Print Layout with the north arrow and scale bar beneath the legend and the scale bar’s Item Properties open](/images/intro-to-qgis-2027/layout-north-arrow-scale.png)
-
-### 4. Export and check the PDF
-
-1. In the print layout window, choose **Layout → Export as PDF**. Save it as `southwest-central-park.pdf` in your project folder.
-
-   ![QGIS Print Layout with the Layout menu open and Export as PDF highlighted](/images/intro-to-qgis-2027/qgis-layout-export.png)
-
-2. In **PDF Export Options**, keep the default settings and click **Save**. Open the saved PDF from your project folder. [QGIS guide to PDF export](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/create_output.html#export-as-pdf)
-
-   ![QGIS PDF Export Options dialog with the default settings and the Save button](/images/intro-to-qgis-2027/qgis-pdf-options.png)
-
-3. Check that the PDF shows all three layers around Columbus Circle and that the title, legend, north arrow, scale bar, and source credits fit on one page. If something is missing or clipped, adjust it in the print layout and export again.
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Choose a PDF filename</p>
+    <p class="pecans-path"><kbd>Layout</kbd> <span aria-hidden="true">→</span> <kbd>Export as PDF</kbd></p>
+    <p>Save it as <code>southwest-central-park.pdf</code> in your project folder.</p>
+    <img src="/images/intro-to-qgis-2027/qgis-layout-export.png" alt="QGIS Layout menu with Export as PDF highlighted" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Export with the default settings</p>
+    <p class="pecans-path"><kbd>PDF Export Options</kbd> <span aria-hidden="true">→</span> <kbd>Save</kbd></p>
+    <p>Open the exported file from your project folder. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/create_output.html#export-as-pdf">QGIS guide to PDF export</a></p>
+    <img src="/images/intro-to-qgis-2027/qgis-pdf-options.png" alt="PDF Export Options dialog showing the default settings and the Save button" />
+  </li>
+  <li>
+    <p class="pecans-step-title">Check the exported map</p>
+    <p>Make sure all three layers around Columbus Circle, the title, legend, north arrow, scale bar, and source credits fit on one page. Adjust the layout and export again if something is missing or clipped.</p>
+  </li>
+</ol>
 
 ![Finished one-page map of southwest Central Park and Columbus Circle with all three layers, a title, legend, north arrow, scale bar and sources](/images/intro-to-qgis-2027/land-use-layout.png)
 
@@ -252,8 +415,6 @@ Your answer depends on the blocks you choose. You might see more commercial lots
 :::
 
 If your map exports early, try adjusting the legend order or comparing two blocks at the same scale. Save the QGIS project so you can return to your layout later.
-
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
 
 <div id="pecans-finish">
   <strong>Workshop complete</strong>
