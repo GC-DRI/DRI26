@@ -30,7 +30,7 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 
 # Set up your QGIS project
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 <ol class="pecans-route" role="list">
   <li>
@@ -63,7 +63,7 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 
 # Acquire the data
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 ### Download the workshop shapefiles together
 
@@ -152,7 +152,7 @@ The ZIP gives you ready-to-use layers for class. Its bike routes are current Man
 
 # One park, two layers
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 The **map canvas** is where QGIS draws your map. Use the mouse wheel to zoom and the **Pan Map** tool to move around.
 
@@ -196,7 +196,7 @@ Which two statements describe the layers you just loaded? Select all that apply.
 
 # Explore the MapPLUTO polygons
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 ### Open the workshop subset
 
@@ -239,7 +239,7 @@ A polygon. Its boundary encloses an area, so QGIS can fill it with color. A poin
 
 # Color tax lots by land use
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 The numbers in `LandUse` identify categories. Look up the category names in NYC Planning’s [PLUTO Data Dictionary](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/pluto_datadictionary.pdf). The RGB values and the 40% transparency in this workshop come from the **Land Uses** section on [page 3 of NYC Planning’s Area Map Standard](https://www.nyc.gov/assets/planning/download/pdf/applicants/applicant-portal/area_map_standard.pdf#page=3).
 
@@ -310,7 +310,7 @@ Which renderer should you use to give each land-use category a different color?
 
 # Make a layout and export
 
-<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@6a0fa3123320d04d45575430c6b4cd8498600a2d/styles/pedal-to-the-pecans.css");</style>
 
 ### Put all three layers in a map frame
 
