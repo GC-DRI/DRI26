@@ -30,10 +30,34 @@ You’ll set up a QGIS project, find and open the layers, and use NYC’s land-u
 
 # Set up your QGIS project
 
-1. Create a **Pedal to the Pecans** folder on your computer. Open QGIS, choose **Project → New**, then choose **Project → Save As**. Save the project in that folder as `intro-qgis.qgz`.
-2. Open **View → Panels** and check **Browser** and **Layers**. Use **Browser** to find files and basemaps. Use **Layers** to see which layers are in the project and change their visibility and order.
-3. In **Browser**, expand **XYZ Tiles** and double-click **OpenStreetMap**. If your Browser has a **Basemaps** group, expand **Basemaps → XYZ / Vector Tiles → OpenStreetMap** and double-click **Open Street Map**. It appears in the Layers panel and gives you streets and place names for context. [QGIS guide to XYZ tiles](https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#using-xyz-tile-services)
-4. Save the project. After you add the data layers, keep the basemap below them in the **Layers** panel. If the tiles are slow to load, continue with the workshop shapefiles and turn the basemap back on later.
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
+<ol class="pecans-route" role="list">
+  <li>
+    <p class="pecans-step-title">Open QGIS and start a project</p>
+    <p class="pecans-path"><kbd>Project</kbd> <span aria-hidden="true">→</span> <kbd>New</kbd></p>
+    <p>Create a <strong>Pedal to the Pecans</strong> folder. Choose <strong>Project → Save As</strong> and save <code>intro-qgis.qgz</code> there.</p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Turn on both panels</p>
+    <p class="pecans-path"><kbd>View</kbd> <span aria-hidden="true">→</span> <kbd>Panels</kbd></p>
+    <ul class="pecans-branches">
+      <li><strong>Browser</strong> to find files and basemaps</li>
+      <li><strong>Layers</strong> to see, reorder, or hide layers</li>
+    </ul>
+  </li>
+  <li>
+    <p class="pecans-step-title">Add OpenStreetMap</p>
+    <p class="pecans-path"><kbd>Browser</kbd> <span aria-hidden="true">→</span> <kbd>XYZ Tiles</kbd> <span aria-hidden="true">→</span> <kbd>OpenStreetMap</kbd></p>
+    <p>Double-click <strong>OpenStreetMap</strong> to add streets and place names to the map.</p>
+    <p>If you see a <strong>Basemaps</strong> group, expand <strong>Basemaps → XYZ / Vector Tiles → OpenStreetMap</strong>, then double-click <strong>Open Street Map</strong>. <a href="https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/opening_data.html#using-xyz-tile-services">QGIS guide to XYZ tiles</a></p>
+  </li>
+  <li>
+    <p class="pecans-step-title">Save the project</p>
+    <p class="pecans-path"><kbd>Project</kbd> <span aria-hidden="true">→</span> <kbd>Save</kbd></p>
+    <p>Keep OpenStreetMap below the data layers as you add them. If tiles are slow to load, continue with the shapefiles and turn the basemap back on later.</p>
+  </li>
+</ol>
 
 ![QGIS main window with the Browser panel above the Layers panel and OpenStreetMap highlighted under XYZ Tiles](/images/intro-to-qgis-2027/qgis-browser-basemap.png)
 
@@ -228,3 +252,10 @@ Your answer depends on the blocks you choose. You might see more commercial lots
 :::
 
 If your map exports early, try adjusting the legend order or comparing two blocks at the same scale. Save the QGIS project so you can return to your layout later.
+
+<style>@import url("https://cdn.jsdelivr.net/gh/GC-DRI/DRI26@897079f50488037b58362ffdf1f2edfd4c1c59a0/styles/pedal-to-the-pecans.css");</style>
+
+<div id="pecans-finish">
+  <strong>Workshop complete</strong>
+  <a href="https://app.dhrift.org/workshops?user=GC-DRI&amp;repo=DRI26&amp;instUser=dhri-curriculum&amp;instRepo=dhrift-site-template">Back to workshops <span aria-hidden="true">→</span></a>
+</div>
