@@ -1,0 +1,172 @@
+/* Workshop content is rendered one page at a time by DHRIFT. */
+.pecans-route {
+  --pecans-ink: #203f36;
+  --pecans-green: #306e5a;
+  --pecans-gold: #8a591a;
+  list-style: none !important;
+  counter-reset: pecans-step;
+  margin: 1.4rem 0 2rem !important;
+  padding: 0 0 0 3rem !important;
+}
+
+.pecans-route > li {
+  --pecans-offset: 0rem;
+  --pecans-accent: var(--pecans-green);
+  position: relative;
+  counter-increment: pecans-step;
+  margin: 0 0 1.5rem var(--pecans-offset) !important;
+  padding: .85rem 1.15rem 1rem !important;
+  border: 1px solid #c7dfd3;
+  border-left: 4px solid var(--pecans-accent);
+  border-radius: 0 .75rem .75rem .75rem;
+  background: #f0f8f3;
+  color: var(--pecans-ink);
+}
+
+.pecans-route > li:nth-child(even) {
+  --pecans-offset: 1.25rem;
+  --pecans-accent: var(--pecans-gold);
+  border-color: #e6d6ba;
+  border-left-color: var(--pecans-accent);
+  background: #fcf6e9;
+}
+
+.pecans-route > li::before {
+  content: counter(pecans-step);
+  position: absolute;
+  top: .72rem;
+  left: calc(-2.78rem - var(--pecans-offset));
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--pecans-accent);
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.pecans-route > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.67rem;
+  bottom: -2.06rem;
+  left: calc(-2.02rem - var(--pecans-offset));
+  width: 8px;
+  background:
+    linear-gradient(45deg, transparent 49%, #507864 50%) bottom left / 4px 5px no-repeat,
+    linear-gradient(-45deg, transparent 49%, #507864 50%) bottom right / 4px 5px no-repeat,
+    repeating-linear-gradient(to bottom, #507864 0 4px, transparent 4px 8px) center top / 2px calc(100% - 4px) no-repeat;
+}
+
+.pecans-route p {
+  margin: 0 0 .5rem !important;
+  color: inherit;
+}
+
+.pecans-route p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.pecans-step-title {
+  font-size: 1.12em;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.pecans-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+}
+
+.pecans-path kbd {
+  border: 1px solid #bbcfc3;
+  border-radius: .35rem;
+  padding: .12em .45em;
+  background: #fff;
+  color: #203f36;
+  font: inherit;
+  font-weight: 650;
+  text-align: center;
+  white-space: normal;
+}
+
+.pecans-path > span {
+  color: #306e5a;
+  font-weight: 800;
+}
+
+.pecans-route .pecans-branches {
+  margin: .55rem 0 .2rem .3rem;
+  padding: 0 0 0 1.6rem;
+  border-left: 2px dotted #739a83;
+}
+
+.pecans-route img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: .75rem 0 .12rem;
+}
+
+#pecans-finish {
+  margin: 2.5rem 0 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #b7d7c6;
+  border-radius: .75rem;
+  background: #f0f8f3;
+  color: #203f36;
+}
+
+#pecans-finish strong {
+  display: block;
+  margin: 0 0 .75rem;
+  font-size: 1.2rem;
+}
+
+#pecans-finish a {
+  display: inline-block;
+  padding: .65rem 1rem;
+  border-radius: .45rem;
+  background: #265d4b;
+  color: #fff;
+  font-weight: 700;
+}
+
+#pecans-finish a:hover {
+  background: #1c4839;
+}
+
+#pecans-finish a:focus-visible {
+  outline: 3px solid #28654f;
+  outline-offset: 3px;
+}
+
+/* Only replace DHRIFT's disabled terminal control on this workshop's final page. */
+main:has(#pecans-finish) .v2-pagination-next:disabled {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .pecans-route {
+    padding-left: 2.3rem !important;
+  }
+
+  .pecans-route > li,
+  .pecans-route > li:nth-child(even) {
+    --pecans-offset: 0rem;
+    padding: .75rem .8rem .85rem !important;
+  }
+
+  .pecans-route > li::before {
+    left: -2.36rem;
+  }
+
+  .pecans-route > li:not(:last-child)::after {
+    left: -1.6rem;
+  }
+}
