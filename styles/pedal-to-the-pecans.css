@@ -1,63 +1,50 @@
 /* Workshop content is rendered one page at a time by DHRIFT. */
 .pecans-route {
-  --pecans-ink: #203f36;
-  --pecans-green: #306e5a;
-  --pecans-gold: #8a591a;
+  --pecans-rail: -2.3rem;
+  --pecans-dot-size: 1.45rem;
+  --pecans-marker-ink: #3f6257;
+  --pecans-line: #79958a;
   list-style: none !important;
   counter-reset: pecans-step;
   margin: 1.4rem 0 2rem !important;
-  padding: 0 0 0 3rem !important;
+  padding: 0 0 0 2.55rem !important;
 }
 
 .pecans-route > li {
-  --pecans-offset: 0rem;
-  --pecans-accent: var(--pecans-green);
   position: relative;
   counter-increment: pecans-step;
-  margin: 0 0 1.5rem var(--pecans-offset) !important;
-  padding: .85rem 1.15rem 1rem !important;
-  border: 1px solid #c7dfd3;
-  border-left: 4px solid var(--pecans-accent);
-  border-radius: 0 .75rem .75rem .75rem;
-  background: #f0f8f3;
-  color: var(--pecans-ink);
-}
-
-.pecans-route > li:nth-child(even) {
-  --pecans-offset: 1.25rem;
-  --pecans-accent: var(--pecans-gold);
-  border-color: #e6d6ba;
-  border-left-color: var(--pecans-accent);
-  background: #fcf6e9;
+  margin: 0 0 1.7rem !important;
+  padding: .05rem 0 .2rem !important;
 }
 
 .pecans-route > li::before {
   content: counter(pecans-step);
   position: absolute;
-  top: .72rem;
-  left: calc(-2.78rem - var(--pecans-offset));
+  top: .03rem;
+  left: var(--pecans-rail);
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  box-sizing: border-box;
+  width: var(--pecans-dot-size);
+  height: var(--pecans-dot-size);
+  border: 1px solid var(--pecans-line);
   border-radius: 50%;
-  background: var(--pecans-accent);
-  color: #fff;
-  font-size: .88rem;
-  font-weight: 700;
+  color: var(--pecans-marker-ink);
+  font-size: .8rem;
+  font-weight: 650;
 }
 
 .pecans-route > li:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 2.67rem;
-  bottom: -2.06rem;
-  left: calc(-2.02rem - var(--pecans-offset));
-  width: 8px;
+  top: 1.72rem;
+  bottom: -1.44rem;
+  left: calc(var(--pecans-rail) + var(--pecans-dot-size) / 2 - 3.5px);
+  width: 7px;
   background:
-    linear-gradient(45deg, transparent 49%, #507864 50%) bottom left / 4px 5px no-repeat,
-    linear-gradient(-45deg, transparent 49%, #507864 50%) bottom right / 4px 5px no-repeat,
-    repeating-linear-gradient(to bottom, #507864 0 4px, transparent 4px 8px) center top / 2px calc(100% - 4px) no-repeat;
+    linear-gradient(45deg, transparent 36%, var(--pecans-line) 37% 63%, transparent 64%) bottom left / 4px 4px no-repeat,
+    linear-gradient(-45deg, transparent 36%, var(--pecans-line) 37% 63%, transparent 64%) bottom right / 4px 4px no-repeat,
+    repeating-linear-gradient(to bottom, var(--pecans-line) 0 2px, transparent 2px 5px) center top / 1px calc(100% - 3px) no-repeat;
 }
 
 .pecans-route p {
@@ -70,8 +57,8 @@
 }
 
 .pecans-step-title {
-  font-size: 1.12em;
-  font-weight: 750;
+  font-size: 1.09em;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -83,26 +70,25 @@
 }
 
 .pecans-path kbd {
-  border: 1px solid #bbcfc3;
-  border-radius: .35rem;
-  padding: .12em .45em;
-  background: #fff;
-  color: #203f36;
+  border: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
   font: inherit;
   font-weight: 650;
-  text-align: center;
   white-space: normal;
 }
 
 .pecans-path > span {
-  color: #306e5a;
-  font-weight: 800;
+  color: var(--pecans-marker-ink);
+  font-weight: 500;
 }
 
 .pecans-route .pecans-branches {
   margin: .55rem 0 .2rem .3rem;
   padding: 0 0 0 1.6rem;
-  border-left: 2px dotted #739a83;
+  border-left: 1px dotted var(--pecans-line);
 }
 
 .pecans-route img {
@@ -153,20 +139,7 @@ main:has(#pecans-finish) .v2-pagination-next:disabled {
 
 @media (max-width: 560px) {
   .pecans-route {
+    --pecans-rail: -2.04rem;
     padding-left: 2.3rem !important;
-  }
-
-  .pecans-route > li,
-  .pecans-route > li:nth-child(even) {
-    --pecans-offset: 0rem;
-    padding: .75rem .8rem .85rem !important;
-  }
-
-  .pecans-route > li::before {
-    left: -2.36rem;
-  }
-
-  .pecans-route > li:not(:last-child)::after {
-    left: -1.6rem;
   }
 }
